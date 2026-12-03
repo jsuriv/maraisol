@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#3B2924">
+  <title>Para ti, Marisol Irala Arancibia — Nuestra Historia</title>
+  <meta name="description" content="Una experiencia romántica y cinematográfica dedicada con todo mi amor a Marisol Irala Arancibia.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%233B2924' stroke='%23C5A477' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='30' fill='%23C5A477'%3EM%3C/text%3E%3C/svg%3E">
+
+  <!-- Tipografías editoriales y románticas (con respaldo elegante si no hay internet) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos principal -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="experience-locked">
+
+  <!-- ========================================================================
+       CAPAS AMBIENTALES GLOBALES (Partículas doradas, pétalos y grano de cine)
+       ======================================================================== -->
+  <canvas id="goldParticles" class="ambient-canvas" aria-hidden="true"></canvas>
+  <div id="petalsContainer" class="petals-layer" aria-hidden="true"></div>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="cinematic-vignette" aria-hidden="true"></div>
+
+  <!-- Cortina de transición cinematográfica entre escenas -->
+  <div id="sceneTransition" class="scene-transition" aria-hidden="true">
+    <div class="scene-transition-glow"></div>
+  </div>
+
+  <!-- ========================================================================
+       BARRA SUPERIOR DE PROGRESO Y NAVEGACIÓN DISCRETA
+       ======================================================================== -->
+  <header id="chapterHeader" class="chapter-header" aria-label="Navegación de capítulos">
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div id="scrollProgressBar" class="scroll-progress-bar"></div>
+    </div>
+    <nav class="chapter-nav">
+      <a href="#bienvenida" class="nav-brand" aria-label="Ir al inicio">
+        <span class="nav-monogram">M</span>
+        <span class="nav-brand-text">Marisol</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#nuestra-historia" data-section="nuestra-historia">Historia</a></li>
+        <li><a href="#significado" data-section="significado">Tú</a></li>
+        <li><a href="#carta" data-section="carta">Carta</a></li>
+        <li><a href="#detalles" data-section="detalles">Detalles</a></li>
+        <li><a href="#siempre-tu" data-section="siempre-tu">Siempre</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ========================================================================
+       REPRODUCTOR MUSICAL ELEGANTE Y DISCRETO (audio/musica.mp3)
+       Para cambiar la canción, reemplaza el archivo en: /audio/musica.mp3
+       ======================================================================== -->
+  <aside id="musicPlayer" class="music-player" aria-label="Reproductor de música romántica">
+    <audio id="bgMusic" loop preload="auto">
+      <source src="audio/musica.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="playPauseBtn" class="music-toggle-btn" type="button" aria-label="Reproducir o pausar música" aria-pressed="false">
+      <span class="music-icon-play" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      </span>
+      <span class="music-icon-pause" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>
+      </span>
+    </button>
+
+    <div class="music-meta">
+      <div id="musicVisualizer" class="music-visualizer" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+      <div class="music-text">
+        <span class="music-title">Nuestra melodía</span>
+        <span id="musicStatus" class="music-status">En pausa</span>
+      </div>
+    </div>
+
+    <div class="music-volume-wrap">
+      <button id="muteBtn" class="music-mute-btn" type="button" aria-label="Silenciar o activar sonido" aria-pressed="false">
+        <svg class="icon-vol-on" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg class="icon-vol-off" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="23" y1="9" x2="17" y2="15"/>
+          <line x1="17" y1="9" x2="23" y2="15"/>
+        </svg>
+      </button>
+      <label for="volumeSlider" class="sr-only">Control de volumen</label>
+      <input id="volumeSlider" class="volume-slider" type="range" min="0" max="1" step="0.02" value="0.55" aria-label="Volumen de la música">
+    </div>
+  </aside>
+
+  <!-- ========================================================================
+       1. PANTALLA DE BIENVENIDA CINEMATOGRÁFICA
+       Para cambiar la foto de portada, reemplaza fotos/foto1.jpg o ajusta el src.
+       ======================================================================== -->
+  <section id="bienvenida" class="hero-section" aria-label="Bienvenida">
+    <div class="hero-media-layer" data-parallax="0.18">
+      <img src="fotos/foto1.jpg" alt="Atardecer romántico dorado" class="hero-bg-img">
+      <div class="hero-overlay"></div>
+      <div class="hero-light-leak" aria-hidden="true"></div>
+      <div class="cinema-dust" aria-hidden="true"></div>
+    </div>
+
+    <div class="hero-content">
+      <div class="hero-ornament" aria-hidden="true">
+        <span class="ornament-line"></span>
+        <span class="ornament-diamond">✦</span>
+        <span class="ornament-line"></span>
+      </div>
+
+      <p class="hero-dedication">Dedicado con todo mi corazón</p>
+
+      <h1 class="hero-title" id="heroTitle">
+        <span class="hero-title-prefix">Para ti,</span>
+        <span class="hero-title-name">Marisol...</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Porque hay personas que llegan a nuestra vida y se convierten en nuestro lugar favorito.
+      </p>
+
+      <div class="hero-cta-wrap">
+        <button id="startExperienceBtn" class="btn-cinematic" type="button">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="btn-label">Descubre lo que preparé para ti ❤️</span>
+        </button>
+        <p class="hero-audio-hint">Activa el sonido para vivir la experiencia completa</p>
+      </div>
+    </div>
+
+    <div class="hero-scroll-cue" aria-hidden="true">
+      <span class="scroll-cue-line"></span>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       CONTENIDO PRINCIPAL DE LA EXPERIENCIA
+       ======================================================================== -->
+  <main id="experiencia" class="experience-main">
+
+    <!-- ======================================================================
+         2. SECCIÓN: NUESTRA HISTORIA (Galería cinematográfica de 8 fotos)
+         INSTRUCCIONES DE EDICIÓN:
+         - Reemplaza los archivos foto1.jpg a foto8.jpg dentro de /fotos.
+         - Edita libremente cada <figcaption> con tus frases personales.
+         ====================================================================== -->
+    <section id="nuestra-historia" class="section story-section" aria-labelledby="storyHeading">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow">Capítulo I · Nuestra Historia</p>
+          <h2 id="storyHeading" class="section-title">Una historia que me encanta vivir contigo</h2>
+          <div class="title-flourish" aria-hidden="true">
+            <span></span><i>❦</i><span></span>
+          </div>
+          <p class="section-lead">
+            Cada fotografía guarda un latido, una mirada y la certeza de lo bonito que es caminar a tu lado.
+          </p>
+        </header>
+
+        <div class="gallery-grid" id="storyGallery">
+          <!-- FOTO 1: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card reveal-card" data-index="0" tabindex="0" role="button" aria-label="Ver fotografía 1 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto1.jpg" alt="Atardecer juntos en nuestra historia" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">01</span>
+              <p class="caption-phrase">Instantes que se quedan guardados para siempre en el corazón.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 2: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card gallery-card--tall reveal-card" data-index="1" tabindex="0" role="button" aria-label="Ver fotografía 2 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto2.jpg" alt="Flores y recuerdos nostálgicos" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">02</span>
+              <p class="caption-phrase">Hay detalles contigo que vuelven inolvidable hasta el día más simple.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 3: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card reveal-card" data-index="2" tabindex="0" role="button" aria-label="Ver fotografía 3 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto3.jpg" alt="Momentos cálidos compartidos" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">03</span>
+              <p class="caption-phrase">Mi pausa favorita del día siempre será conversar contigo.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 4: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card gallery-card--tall reveal-card" data-index="3" tabindex="0" role="button" aria-label="Ver fotografía 4 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto4.jpg" alt="Luz dorada de Marisol" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">04</span>
+              <p class="caption-phrase">Tienes esa luz serena que ilumina todo lo que tocas.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 5: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card reveal-card" data-index="4" tabindex="0" role="button" aria-label="Ver fotografía 5 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto5.jpg" alt="Paseo al atardecer" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">05</span>
+              <p class="caption-phrase">Cada camino se siente más hermoso cuando lo recorro contigo.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 6: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card reveal-card" data-index="5" tabindex="0" role="button" aria-label="Ver fotografía 6 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto6.jpg" alt="Velada cálida bajo luces suaves" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">06</span>
+              <p class="caption-phrase">Contigo, cada noche tranquila se convierte en un recuerdo eterno.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 7: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card gallery-card--wide reveal-card" data-index="6" tabindex="0" role="button" aria-label="Ver fotografía 7 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto7.jpg" alt="Manos entrelazadas bajo luz cálida" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">07</span>
+              <p class="caption-phrase">Tomar tu mano sigue siendo mi certeza más grande.</p>
+            </figcaption>
+          </figure>
+
+          <!-- FOTO 8: Puedes editar la descripción y la frase romántica -->
+          <figure class="gallery-card gallery-card--wide reveal-card" data-index="7" tabindex="0" role="button" aria-label="Ver fotografía 8 ampliada">
+            <div class="gallery-frame">
+              <img src="fotos/foto8.jpg" alt="Horizonte dorado juntos" loading="eager" decoding="async">
+              <div class="gallery-vignette" aria-hidden="true"></div>
+              <span class="gallery-zoom-hint" aria-hidden="true">Ampliar ✦</span>
+            </div>
+            <figcaption class="gallery-caption">
+              <span class="caption-num">08</span>
+              <p class="caption-phrase">Y lo mejor de nuestra historia es todo lo que aún nos falta vivir.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. SECCIÓN: LO QUE SIGNIFICAS PARA MÍ
+         Para cambiar la foto destacada de Marisol, reemplaza fotos/foto4.jpg
+         ====================================================================== -->
+    <section id="significado" class="section meaning-section" aria-labelledby="meaningHeading">
+      <div class="meaning-ambient-glow" aria-hidden="true"></div>
+      <div class="container">
+        <div class="meaning-layout">
+
+          <!-- Fotografía destacada de Marisol -->
+          <div class="meaning-portrait-col reveal-up">
+            <div class="portrait-frame">
+              <div class="portrait-corner portrait-corner--tl" aria-hidden="true"></div>
+              <div class="portrait-corner portrait-corner--br" aria-hidden="true"></div>
+              <img src="fotos/foto4.jpg" alt="Retrato destacado de Marisol" loading="eager" decoding="async">
+              <div class="portrait-caption">Marisol</div>
+            </div>
+          </div>
+
+          <!-- Texto emocional progresivo -->
+          <div class="meaning-text-col">
+            <p class="section-eyebrow reveal-up">Capítulo II · Lo que significas para mí</p>
+            <h2 id="meaningHeading" class="meaning-main-quote reveal-up">
+              Marisol, eres una de las cosas más bonitas que me ha regalado la vida.
+            </h2>
+
+            <ul class="meaning-phrases" aria-label="Pensamientos sobre lo que significas para mí">
+              <li class="meaning-phrase-item">
+                <span class="phrase-bullet" aria-hidden="true">✦</span>
+                <p>Tu sonrisa tiene esa magia que puede mejorar cualquier día.</p>
+              </li>
+              <li class="meaning-phrase-item">
+                <span class="phrase-bullet" aria-hidden="true">✦</span>
+                <p>Me encanta compartir la vida contigo.</p>
+              </li>
+              <li class="meaning-phrase-item">
+                <span class="phrase-bullet" aria-hidden="true">✦</span>
+                <p>Gracias por cada momento, cada abrazo y cada sonrisa.</p>
+              </li>
+              <li class="meaning-phrase-item">
+                <span class="phrase-bullet" aria-hidden="true">✦</span>
+                <p>Si tuviera que elegir nuevamente, volvería a elegirte.</p>
+              </li>
+              <li class="meaning-phrase-item">
+                <span class="phrase-bullet" aria-hidden="true">✦</span>
+                <p>No necesito una vida perfecta, solo seguir construyendo una vida contigo.</p>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. SECCIÓN: UNA CARTA PARA TI (Sobre interactivo + Pergamino + Escritura)
+         El texto de la carta puede editarse fácilmente en js/script.js (CONFIG.carta)
+         ====================================================================== -->
+    <section id="carta" class="section letter-section" aria-labelledby="letterHeading">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow">Capítulo III · Una Carta para Ti</p>
+          <h2 id="letterHeading" class="section-title">Unas palabras para la mujer que amo</h2>
+          <div class="title-flourish" aria-hidden="true">
+            <span></span><i>❦</i><span></span>
+          </div>
+        </header>
+
+        <div id="envelopeStage" class="envelope-stage reveal-up">
+          <!-- Sobre vintage sellado con lacre -->
+          <div id="vintageEnvelope" class="vintage-envelope" role="region" aria-label="Sobre cerrado con carta de amor">
+            <div class="envelope-back"></div>
+            <div class="envelope-letter-preview" aria-hidden="true">
+              <span>Mi querida Marisol...</span>
+            </div>
+            <div class="envelope-pocket"></div>
+            <div class="envelope-flap"></div>
+
+            <button id="openLetterBtn" class="wax-seal-btn" type="button" aria-expanded="false" aria-controls="parchmentLetter">
+              <span class="wax-seal" aria-hidden="true">
+                <span class="wax-seal-monogram">M</span>
+              </span>
+              <span class="wax-seal-prompt">Toca el sello para abrir tu carta</span>
+            </button>
+          </div>
+
+          <!-- Pergamino revelado con textura de papel antiguo y escritura progresiva -->
+          <article id="parchmentLetter" class="parchment-letter" aria-live="polite" hidden>
+            <div class="parchment-inner">
+              <div class="parchment-border" aria-hidden="true"></div>
+
+              <div class="letter-header">
+                <span class="letter-date-ornament">Para siempre tuyo</span>
+                <h3 class="letter-script-title">Para ti, mi amor</h3>
+              </div>
+
+              <div id="letterBody" class="letter-body">
+                <!-- Se rellena progresivamente desde js/script.js (CONFIG.carta) -->
+              </div>
+
+              <div id="letterSignature" class="letter-signature" aria-hidden="true">
+                <span class="signature-flourish">♥</span>
+                <span class="signature-name">Con amor eterno</span>
+              </div>
+
+              <div class="letter-controls">
+                <button id="completeLetterBtn" class="btn-subtle" type="button">Leer carta completa</button>
+                <button id="replayLetterBtn" class="btn-subtle" type="button" hidden>Volver a leer la escritura</button>
+                <button id="closeLetterBtn" class="btn-subtle btn-subtle--ghost" type="button">Guardar en el sobre</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECCIÓN: PEQUEÑOS DETALLES, GRANDES SENTIMIENTOS (Tarjetas 3D)
+         ====================================================================== -->
+    <section id="detalles" class="section details-section" aria-labelledby="detailsHeading">
+      <div class="container">
+        <header class="section-header reveal-up">
+          <p class="section-eyebrow">Capítulo IV · Lo que eres en mi vida</p>
+          <h2 id="detailsHeading" class="section-title">Pequeños detalles, grandes sentimientos</h2>
+          <div class="title-flourish" aria-hidden="true">
+            <span></span><i>❦</i><span></span>
+          </div>
+        </header>
+
+        <div class="details-grid">
+          <article class="detail-card" tabindex="0">
+            <div class="detail-card-glow" aria-hidden="true"></div>
+            <div class="detail-card-inner">
+              <span class="detail-icon" aria-hidden="true">✦</span>
+              <p class="detail-phrase">Mi persona favorita.</p>
+              <span class="detail-sub">Siempre tú</span>
+            </div>
+          </article>
+
+          <article class="detail-card" tabindex="0">
+            <div class="detail-card-glow" aria-hidden="true"></div>
+            <div class="detail-card-inner">
+              <span class="detail-icon" aria-hidden="true">☀</span>
+              <p class="detail-phrase">Mi sonrisa de todos los días.</p>
+              <span class="detail-sub">Cada mañana</span>
+            </div>
+          </article>
+
+          <article class="detail-card" tabindex="0">
+            <div class="detail-card-glow" aria-hidden="true"></div>
+            <div class="detail-card-inner">
+              <span class="detail-icon" aria-hidden="true">❀</span>
+              <p class="detail-phrase">Mi compañera de aventuras.</p>
+              <span class="detail-sub">De la mano</span>
+            </div>
+          </article>
+
+          <article class="detail-card" tabindex="0">
+            <div class="detail-card-glow" aria-hidden="true"></div>
+            <div class="detail-card-inner">
+              <span class="detail-icon" aria-hidden="true">✧</span>
+              <p class="detail-phrase">Mi casualidad más bonita.</p>
+              <span class="detail-sub">Mi destino</span>
+            </div>
+          </article>
+
+          <article class="detail-card" tabindex="0">
+            <div class="detail-card-glow" aria-hidden="true"></div>
+            <div class="detail-card-inner">
+              <span class="detail-icon" aria-hidden="true">♥</span>
+              <p class="detail-phrase">Mi elección de todos los días.</p>
+              <span class="detail-sub">Hoy y siempre</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECCIÓN FINAL: SIEMPRE TÚ
+         Para cambiar la foto de cierre, reemplaza fotos/foto8.jpg
+         ====================================================================== -->
+    <section id="siempre-tu" class="finale-section" aria-labelledby="finaleHeading">
+      <div class="finale-media-layer" data-parallax="0.14">
+        <img src="fotos/foto8.jpg" alt="Atardecer cálido simbolizando nuestro siempre" class="finale-bg-img" loading="eager" decoding="async">
+        <div class="finale-sunset-glaze" aria-hidden="true"></div>
+        <div class="finale-overlay" aria-hidden="true"></div>
+      </div>
+
+      <!-- Corazones delicados flotando suavemente en el cierre -->
+      <div id="finaleHearts" class="finale-hearts" aria-hidden="true"></div>
+
+      <div class="finale-content reveal-up">
+        <p class="section-eyebrow finale-eyebrow">Siempre Tú</p>
+
+        <h2 id="finaleHeading" class="finale-name">Marisol Irala Arancibia</h2>
+
+        <p class="finale-secondary">
+          De todas las historias que podría vivir, mi favorita siempre será la nuestra.
+        </p>
+
+        <div class="finale-divider" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+
+        <p class="finale-final-text">
+          Te amo. Hoy, mañana y en cada capítulo que nos quede por escribir. ❤️
+        </p>
+
+        <button id="replayStoryBtn" class="btn-cinematic btn-cinematic--outline" type="button">
+          <span class="btn-shine" aria-hidden="true"></span>
+          <span class="btn-label">Volver a vivir nuestra historia</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================================
+       VISOR DE FOTOGRAFÍAS (LIGHTBOX CINEMATOGRÁFICO)
+       ======================================================================== -->
+  <div id="photoLightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxCaption" hidden>
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightboxClose" class="lightbox-close" type="button" aria-label="Cerrar fotografía">✕</button>
+      <button id="lightboxPrev" class="lightbox-nav lightbox-nav--prev" type="button" aria-label="Fotografía anterior">‹</button>
+      <figure class="lightbox-figure">
+        <img id="lightboxImg" src="" alt="">
+        <figcaption id="lightboxCaption" class="lightbox-caption"></figcaption>
+      </figure>
+      <button id="lightboxNext" class="lightbox-nav lightbox-nav--next" type="button" aria-label="Fotografía siguiente">›</button>
+    </div>
+  </div>
+
+  <!-- GSAP y ScrollTrigger para animaciones fluidas -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+
+  <!-- Lógica principal de la experiencia -->
+  <script src="js/script.js" defer></script>
+</body>
+</html>
